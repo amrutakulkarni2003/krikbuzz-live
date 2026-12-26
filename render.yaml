@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
